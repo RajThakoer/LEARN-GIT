@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projectnaam – Korte tagline</title>
+  <meta name="description" content="Korte beschrijving van de website of dienst." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Voorbeeld: systeemfonts houden het licht en snel -->
+  <style>
+    /* ====== Design tokens ====== */
+    :root{
+      --bg: #0e0f12;
+      --panel: #14161b;
+      --text: #e7eaf0;
+      --muted: #a9b0bf;
+      --brand: #4c7df0;
+      --accent: #00c2a8;
+      --ring: rgba(76,125,240,.35);
+      --radius: 14px;
+      --maxw: 1100px;
+      --space: clamp(16px, 2.5vw, 28px);
+    }
+
+    /* ====== Reset (compact) ====== */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font:16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji"; color:var(--text); background:var(--bg);}
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{outline:2px solid var(--ring); outline-offset:2px}
+    ::selection{background:var(--brand); color:white}
+
+    /* ====== Layout helpers ====== */
+    .container{width:min(100% - 2*var(--space), var(--maxw)); margin-inline:auto}
+    .grid{display:grid; gap:var(--space)}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:.8rem 1.1rem; border-radius:calc(var(--radius) - 4px); background:var(--brand); color:#fff; font-weight:600; border:1px solid transparent; transition:.2s ease}
+    .btn:hover{filter:brightness(1.07)}
+    .btn--ghost{background:transparent; color:var(--text); border-color:#2a2f3a}
+    .card{background:var(--panel); border:1px solid #1e222b; border-radius:var(--radius); padding:clamp(16px,2vw,22px)}
+    .muted{color:var(--muted)}
+    .tag{font-size:.8rem; padding:.2rem .6rem; border-radius:999px; background:#1b2030; border:1px solid #263148; color:#b8c2d9; display:inline-block}
+
+    /* ====== Header / Nav ====== */
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(6px); background:linear-gradient(to bottom, rgba(14,15,18,.85), rgba(14,15,18,.65)); border-bottom:1px solid #1f232b}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px}
+    .brand-icon{width:28px; aspect-ratio:1; border-radius:7px; background:linear-gradient(135deg, var(--brand), var(--accent)); box-shadow:0 6px 24px rgba(0,0,0,.35)}
+    .nav ul{display:flex; gap:18px; list-style:none; padding:0; margin:0}
+    .nav a{padding:8px 10px; border-radius:10px}
+    .nav a:hover{background:#151822}
+
+    /* ====== Hero ====== */
+    .hero{padding:clamp(40px, 8vw, 110px) 0}
+    .hero h1{font-size:clamp(28px, 5vw, 56px); line-height:1.05; margin:0 0 10px}
+    .hero p{font-size:clamp(16px, 2.2vw, 20px); color:var(--muted); max-width:60ch}
+    .hero-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .hero .media{border-radius:var(--radius); overflow:hidden; border:1px solid #1f232b}
+
+    /* ====== Secties ====== */
+    section{padding:clamp(36px, 6vw, 72px) 0; scroll-margin-top:80px}
+    section h2{font-size:clamp(22px, 3.2vw, 32px); margin:0 0 6px}
+    section .lead{color:var(--muted); margin:0 0 18px}
+
+    /* Features */
+    .features{grid-template-columns:repeat(auto-fit, minmax(240px,1fr))}
+    .feature h3{margin:.2rem 0 .35rem; font-size:1.05rem}
+
+    /* Showcase / Services */
+    .showcase{grid-template-columns:repeat(auto-fit, minmax(260px,1fr))}
+    .showcase .item{display:flex; flex-direction:column; gap:10px}
+
+    /* About */
+    .about{grid-template-columns: 1.1fr .9fr}
+    @media (max-width: 900px){ .about{grid-template-columns: 1fr} }
+
+    /* Contact */
+    form{display:grid; gap:12px}
+    input, textarea{width:100%; padding:.9rem 1rem; border-radius:12px; background:#0f1116; border:1px solid #232836; color:var(--text)}
+    textarea{min-height:140px; resize:vertical}
+    .form-row{display:grid; gap:12px; grid-template-columns:1fr 1fr}
+    @media (max-width: 700px){ .form-row{grid-template-columns:1fr} }
+
+    /* Footer */
+    footer{padding:28px 0; border-top:1px solid #1f232b; color:#97a0b2; font-size:.95rem}
+  </style>
+</head>
+<body>
+  <!-- ====== Header / Navigatie ====== -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Hoofdmenu">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span>Projectnaam</span>
+      </a>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#showcase">Diensten</a></li>
+        <li><a href="#about">Over</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn btn--ghost" href="#cta">Boek nu</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====== Hero ====== -->
+    <section class="hero">
+      <div class="container grid" style="grid-template-columns:1.1fr .9fr; align-items:center;">
+        <div>
+          <span class="tag">Nieuw</span>
+          <h1>Heldere headline die het voordeel uitlegt.</h1>
+          <p>1–2 regels die meteen je waarde proeven. Focus op resultaat, niet op features. Schrijf concreet: wat levert dit iemand op?</p>
+          <div class="hero-cta">
+            <a class="btn" href="#cta">Aan de slag</a>
+            <a class="btn btn--ghost" href="#features" aria-label="Lees meer over de functies">Meer lezen</a>
+          </div>
+        </div>
+        <div class="media card">
+          <!-- Vervang dit met een echte afbeelding of video -->
+          <img src="https://picsum.photos/960/600?blur=1" alt="Sfeerafbeelding van het product of de dienst">
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Features ====== -->
+    <section id="features">
+      <div class="container">
+        <h2>Waarom dit werkt</h2>
+        <p class="lead">Korte intro. Kies 3–6 punten en maak ze super concreet.</p>
+        <div class="grid features">
+          <article class="card feature">
+            <h3>Snel geïmplementeerd</h3>
+            <p class="muted">Binnen <strong>48 uur</strong> live met basisconfiguratie. Geen gedoe.</p>
+          </article>
+          <article class="card feature">
+            <h3>Meetbaar resultaat</h3>
+            <p class="muted">Dashboard met KPI’s zodat je precies ziet wat werkt.</p>
+          </article>
+          <article class="card feature">
+            <h3>Veilig & schaalbaar</h3>
+            <p class="muted">Best practices voor security en performance by default.</p>
+          </article>
+          <article class="card feature">
+            <h3>Support die meedenkt</h3>
+            <p class="muted">Geen tickets-gymnastiek. Direct contact met iemand die oplost.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Showcase / Services ====== -->
+    <section id="showcase">
+      <div class="container">
+        <h2>Diensten / Cases</h2>
+        <p class="lead">Laat zien wat je levert, of toon voorbeelden.</p>
+        <div class="grid showcase">
+          <div class="item card">
+            <img src="https://picsum.photos/800/500" alt="Case 1">
+            <div>
+              <h3>Projectnaam A</h3>
+              <p class="muted">Korte uitleg van de impact. Wat veranderde er? Resultaat in 1 zin.</p>
+            </div>
+          </div>
+          <div class="item card">
+            <img src="https://picsum.photos/801/500" alt="Case 2">
+            <div>
+              <h3>Projectnaam B</h3>
+              <p class="muted">Korte uitleg van de impact. Wat veranderde er? Resultaat in 1 zin.</p>
+            </div>
+          </div>
+          <div class="item card">
+            <img src="https://picsum.photos/802/500" alt="Case 3">
+            <div>
+              <h3>Projectnaam C</h3>
+              <p class="muted">Korte uitleg van de impact. Wat veranderde er? Resultaat in 1 zin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== About ====== -->
+    <section id="about">
+      <div class="container grid about">
+        <div class="card">
+          <h2>Over ons</h2>
+          <p class="lead">1 korte alinea. Wie ben je, waarom besta je, en wat maakt je anders?</p>
+          <p class="muted">Extra context, certificeringen, of je manier van werken. Zorg dat dit geloofwaardigheid bouwt i.p.v. te vullen.</p>
+        </div>
+        <aside class="card">
+          <h3>Snelle feiten</h3>
+          <ul class="muted">
+            <li>Opgericht: 2023</li>
+            <li>Locatie: NL</li>
+            <li>Specialisaties: Web, Automatisering</li>
+            <li>Klanten: MKB, events</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====== Contact ====== -->
+    <section id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p class="lead">Korte call-to-action. Wat moet iemand doen?</p>
+
+        <form class="card" method="post" action="#">
+          <div class="form-row">
+            <label>
+              <span class="muted">Voornaam</span>
+              <input type="text" name="first_name" placeholder="Voornaam" required />
+            </label>
+            <label>
+              <span class="muted">Achternaam</span>
+              <input type="text" name="last_name" placeholder="Achternaam" required />
+            </label>
+          </div>
+          <label>
+            <span class="muted">E-mail</span>
+            <input type="email" name="email" placeholder="jij@voorbeeld.nl" required />
+          </label>
+          <label>
+            <span class="muted">Bericht</span>
+            <textarea name="message" placeholder="Waar kan ik mee helpen?" required></textarea>
+          </label>
+          <button class="btn" type="submit">Verzenden</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ====== Extra CTA ====== -->
+    <section id="cta">
+      <div class="container card">
+        <div class="grid" style="grid-template-columns: 1fr auto; align-items:center;">
+          <div>
+            <h2>Klaar om te starten?</h2>
+            <p class="muted">Plan een gesprek of vraag een offerte aan. Binnen 24u reactie.</p>
+          </div>
+          <a class="btn" href="#contact">Plan een gesprek</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <div class="container" role="contentinfo">
+      © <span id="year"></span> Projectnaam. Alle rechten voorbehouden.
+    </div>
+  </footer>
+
+  <script>
+    // Klein script voor dynamisch jaartal
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Toegankelijkheidsverbetering: smooth scroll met focus management
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const target = document.getElementById(id) || document.querySelector(`[id="${id}"]`);
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+          // focus geven voor toetsenbordgebruikers
+          target.setAttribute('tabindex','-1');
+          target.focus({preventScroll:true});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
